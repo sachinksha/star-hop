@@ -158,6 +158,16 @@ The design is the same as the Ludo game's (see `LEARNINGS.md` in that project):
 - **Sound** in [src/audio/](src/audio/): every theme is synthesised with Web Audio (no audio files). [synth.ts](src/audio/synth.ts) has the building blocks (Karplus-Strong strings, tabla strokes, a breathy flute); [themes.ts](src/audio/themes.ts) is where to tweak a theme.
 - A move is chosen as **marble + destination**, because a marble on a star or in the centre can have several destinations. Legal moves are ordered with the destination closest to home first and the centre last; the UI numbers destinations in this order.
 
+## Analytics and bug reports
+
+The live game sends anonymous usage data to [game-telemetry](https://github.com/sachinksha/game-telemetry), a small collector shared by my games (Cloudflare Workers + D1, free tier). It answers questions like: how many people play, from which countries and devices; which setups they choose (bots, pass-and-play or online, how many seats, teams, which bot styles); whether games get finished and how long they take; who wins, by bot style; and where unfinished games stop.
+
+- **What is sent:** `game_start`, `game_end` and `game_leave` events with seats, teams, bot styles, finishing order and timings, plus visits, the tab being hidden, and errors (each kind once, at most five a visit). One in five finished bot games also sends its record (the start position and every action), so it can be replayed. Every event carries the app version and the git commit it was built from, and the bot version (`BOT_VERSION` in `src/game/bot.ts`).
+- **What is not:** names typed for seats (they are replaced with P1, P2, …), cookies, accounts or IP addresses. The country comes from the request and the address is dropped.
+- **Off switch:** the footer's **Privacy** link. Nothing is sent in development, tests or automated browsers, or by browsers that send Do Not Track or Global Privacy Control.
+- **Bug reports:** the footer's **Report a problem** link sends a message, optionally with the current game attached, or falls back to a GitHub issue.
+- **Code:** `src/telemetry/`. `telemetry.ts` is copied from game-telemetry's `client/`; `gameEvents.ts` watches the game store and builds the events. Set `VITE_TELEMETRY_URL` to send elsewhere, or to an empty string to turn it off in a build.
+
 ## Learning guide
 
 New to the codebase, or to JavaScript, TypeScript, React, Vite, testing or game development? Start with the [onboarding track](docs/onboarding/README.md): a self-paced walkthrough and handover guide that assumes no prior knowledge.

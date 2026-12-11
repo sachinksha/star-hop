@@ -541,3 +541,32 @@ button.dice-chip { min-width: 44px; min-height: 44px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
 }
+
+/* Footer buttons that read as links (Report a problem, Privacy) */
+.site-footer .footer-link { padding: 0; min-height: 0; border: none; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.site-footer .footer-link:hover, .site-footer .footer-link:focus-visible { text-decoration: underline; }
+
+/* Privacy and report sheets */
+.info-sheet { display: grid; gap: 0.75rem; padding-top: 0.75rem; }
+.info-sheet p { margin: 0; line-height: 1.45; }
+.info-note { font-size: 0.85rem; color: var(--ink-soft); }
+.info-toggle { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.info-toggle input { width: 1.1rem; height: 1.1rem; }
+.report-form fieldset { display: grid; gap: 0.4rem; margin: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; }
+.report-form .info-toggle { font-weight: 400; }
+.report-field { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+.report-field textarea, .report-field input { box-sizing: border-box; width: 100%; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.report-error { color: var(--danger); }
+.report-error a { color: var(--accent); }
+.report-form .primary { justify-self: start; }
+
+/* The author's other projects, under the setup screen */
+.more-projects { display: grid; gap: 0.6rem; max-width: 32rem; margin: 0 auto 2rem; padding: 0 1rem; }
+.more-projects h2 { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
+.more-projects ul { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.more-projects li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.more-projects li small { width: 100%; color: var(--ink-soft); }
+.more-projects a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.more-projects a:hover, .more-projects a:focus-visible { text-decoration: underline; }
+.more-projects .tag { font-size: 0.7rem; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.4rem; }
+.more-projects .more-projects-all { justify-self: start; font-size: 0.85rem; font-weight: 400; }

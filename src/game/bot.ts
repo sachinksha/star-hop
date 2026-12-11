@@ -18,6 +18,12 @@ import { NO_HOUSE_RULES, type BotProfile, type BotWeights, type Color, type Game
 /** Random source returning a number in [0, 1). */
 type Rng = () => number
 
+/**
+ * Bump when a change makes the bots play differently (weights, scoring, new
+ * features), so analytics can keep win rates from different bots apart.
+ */
+export const BOT_VERSION = 1
+
 export const PERSONAS: readonly Persona[] = ['balanced', 'hunter', 'guardian', 'racer']
 
 /** Short labels for the UI. */
