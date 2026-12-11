@@ -570,3 +570,4 @@ button.dice-chip { min-width: 44px; min-height: 44px; }
 .more-projects a:hover, .more-projects a:focus-visible { text-decoration: underline; }
 .more-projects .tag { font-size: 0.7rem; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.4rem; }
 .more-projects .more-projects-all { justify-self: start; font-size: 0.85rem; font-weight: 400; }
+.sheet-body .more-projects { max-width: none; margin: 0; padding: 0.75rem 0 0; }
