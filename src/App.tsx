@@ -1,7 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { GameScreen } from './components/GameScreen'
 import { HostLobby } from './components/HostLobby'
 import { JoinScreen } from './components/JoinScreen'
+import { MoreProjects } from './components/MoreProjects'
+import { PrivacySheet } from './components/PrivacySheet'
+import { ReportSheet } from './components/ReportSheet'
 import { SetupScreen } from './components/SetupScreen'
 import { useStarHopGame } from './hooks/useStarHopGame'
 import { parseInvite } from './net/invite'
@@ -27,6 +30,7 @@ export default function App() {
   const onlineError = useOnlineStore((s) => s.error)
   const startHosting = useOnlineStore((s) => s.startHosting)
   const openInvite = useOnlineStore((s) => s.openInvite)
+  const [sheet, setSheet] = useState<'privacy' | 'report' | null>(null)
 
   // An invite link opens the join screen.
   useEffect(() => {
@@ -42,12 +46,15 @@ export default function App() {
   else if (role === 'host') screen = <HostLobby />
   else
     screen = (
-      <SetupScreen
-        onStart={(configs, online) => (online ? void startHosting(configs) : start(configs))}
-        initial={lastConfigs}
-        busy={connecting}
-        error={onlineError}
-      />
+      <>
+        <SetupScreen
+          onStart={(configs, online) => (online ? void startHosting(configs) : start(configs))}
+          initial={lastConfigs}
+          busy={connecting}
+          error={onlineError}
+        />
+        <MoreProjects />
+      </>
     )
 
   return (
@@ -68,7 +75,17 @@ export default function App() {
         </span>
         <span aria-hidden="true">·</span>
         <span>GPL-3.0</span>
+        <span aria-hidden="true">·</span>
+        <button type="button" className="footer-link" onClick={() => setSheet('report')}>
+          Report a problem
+        </button>
+        <span aria-hidden="true">·</span>
+        <button type="button" className="footer-link" onClick={() => setSheet('privacy')}>
+          Privacy
+        </button>
       </footer>
+      <ReportSheet open={sheet === 'report'} onClose={() => setSheet(null)} />
+      <PrivacySheet open={sheet === 'privacy'} onClose={() => setSheet(null)} />
     </>
   )
 }

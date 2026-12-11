@@ -1,4 +1,6 @@
 /// <reference types="vitest/config" />
+import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import type { Connect } from 'vite'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
@@ -27,8 +29,25 @@ function turnApi(env: TurnEnv): Plugin {
 }
 
 // https://vite.dev/config/
+// The app's version (package.json) and build (git commit), sent with analytics so
+// data from different releases can be told apart.
+const appVersion = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
+function gitCommit(): string {
+  const fromEnv = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA
+  if (fromEnv) return fromEnv.slice(0, 7)
+  try {
+    return execSync('git rev-parse --short=7 HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+  } catch {
+    return 'dev'
+  }
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [react(), turnApi(loadEnv(mode, process.cwd(), 'TURN_'))],
+  define: {
+    'import.meta.env.APP_VERSION': JSON.stringify(appVersion),
+    'import.meta.env.BUILD': JSON.stringify(gitCommit()),
+  },
   test: {
     environment: 'jsdom',
     globals: false,
